@@ -6,6 +6,10 @@ A DynamoDB client for VS Code, plus the same client as a desktop app for Linux a
 
 The desktop app is shown above. The VS Code extension uses the same screen. The [user guide](docs/user-guide.md) walks through both.
 
+![Walkthrough: connect, browse, query, search, and open an item](docs/demo.gif)
+
+[docs/demo.mp4](docs/demo.mp4) is that walkthrough as a video. It adds a DynamoDB Local connection, opens the sample `Users` table, browses the items, queries a partition key, narrows the sort key with **begins with**, searches the `email` attribute, and opens an item.
+
 ## What you can do
 
 - Connect with access keys, DynamoDB Local, an AWS profile (including SSO), or the default AWS credential chain. A new connection leaves the name empty, selects Access keys, and sets the region to `eu-west-1`.
