@@ -277,6 +277,11 @@ export function App() {
     flash("Copied item JSON.");
   }
 
+  async function copyField(column: string, text: string) {
+    await api.copy(text);
+    flash(`Copied ${column}.`);
+  }
+
   async function exportItems() {
     if (!tableName) return;
     const chosen = page.items.filter((item) => selected.has(itemKeyId(item, keyNames)));
@@ -429,6 +434,7 @@ export function App() {
                 }}
                 onOpen={(item) => setEditor({ mode: "edit", item })}
                 onCopy={(item) => void copyItem(item)}
+                onCopyField={(column, text) => void copyField(column, text)}
                 onDelete={(item) => setConfirm({
                   title: "Delete item",
                   body: "Delete this item? This cannot be undone.",
@@ -522,6 +528,7 @@ export function App() {
           tableName={tableName}
           busy={loading}
           onClose={() => setPartiql(false)}
+          onCopyField={(column, text) => void copyField(column, text)}
           onRun={(statement, parameters, nextToken) => api.execute(connectionId, statement, parameters, nextToken)}
         />
       ) : null}

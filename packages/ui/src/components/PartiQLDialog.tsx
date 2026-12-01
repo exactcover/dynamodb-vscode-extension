@@ -1,12 +1,13 @@
 import type { StatementResult } from "@dynamodb-client/protocol";
 import { useState } from "react";
-import { previewValue } from "../format";
+import { CopyableCell } from "./DataGrid";
 import { Dialog } from "./Dialog";
 
 export function PartiQLDialog(props: {
   tableName?: string;
   busy: boolean;
   onClose: () => void;
+  onCopyField: (column: string, text: string) => void;
   onRun: (statement: string, parameters: unknown[] | undefined, nextToken?: string) => Promise<StatementResult>;
 }) {
   const sample = props.tableName ? `SELECT * FROM "${props.tableName}"` : "SELECT * FROM \"TableName\"";
@@ -75,7 +76,9 @@ export function PartiQLDialog(props: {
               </thead>
               <tbody>
                 {result.items.map((item, index) => (
-                  <tr key={index}>{columns.map((column) => <td key={column} title={previewValue(item[column])}>{previewValue(item[column])}</td>)}</tr>
+                  <tr key={index}>{columns.map((column) => (
+                    <CopyableCell key={column} column={column} value={item[column]} onCopy={props.onCopyField} />
+                  ))}</tr>
                 ))}
               </tbody>
             </table>

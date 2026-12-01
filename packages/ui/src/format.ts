@@ -16,6 +16,28 @@ export function previewValue(value: unknown): string {
   return json.length > 160 ? `${json.slice(0, 157)}…` : json;
 }
 
+/** Full field text for the clipboard. Empty and missing values are omitted. */
+export function clipboardValue(value: unknown): string | undefined {
+  if (value === null || value === undefined) return undefined;
+  if (typeof value === "string") return value.length > 0 ? value : undefined;
+  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  if (typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    const keys = Object.keys(record);
+    if (keys.length === 1 && keys[0] === "$n") return textOrUndefined(String(record.$n));
+    if (keys.length === 1 && keys[0] === "$ss" && Array.isArray(record.$ss)) return textOrUndefined(record.$ss.join(", "));
+    if (keys.length === 1 && keys[0] === "$ns" && Array.isArray(record.$ns)) return textOrUndefined(record.$ns.join(", "));
+    if (keys.length === 1 && keys[0] === "$bin") return textOrUndefined(String(record.$bin ?? ""));
+    if (keys.length === 1 && keys[0] === "$bs" && Array.isArray(record.$bs)) return textOrUndefined(record.$bs.join(", "));
+  }
+  const json = JSON.stringify(value);
+  return json && json !== "null" ? json : undefined;
+}
+
+function textOrUndefined(text: string): string | undefined {
+  return text.length > 0 ? text : undefined;
+}
+
 export function itemKeyId(item: Record<string, unknown>, keyNames: string[]): string {
   return JSON.stringify(keyNames.map((name) => item[name] ?? null));
 }

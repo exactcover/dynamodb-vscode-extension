@@ -1,5 +1,5 @@
 import type { KeySchema } from "@dynamodb-client/protocol";
-import { itemKeyId, previewValue } from "../format";
+import { clipboardValue, itemKeyId, previewValue } from "../format";
 
 export function DataGrid(props: {
   items: Record<string, unknown>[];
@@ -10,6 +10,7 @@ export function DataGrid(props: {
   onToggleAll: () => void;
   onOpen: (item: Record<string, unknown>) => void;
   onCopy: (item: Record<string, unknown>) => void;
+  onCopyField: (column: string, text: string) => void;
   onDelete: (item: Record<string, unknown>) => void;
 }) {
   const keyNames = props.keys.map((key) => key.name);
@@ -42,14 +43,15 @@ export function DataGrid(props: {
                 <td className="check-col">
                   <input type="checkbox" checked={props.selected.has(id)} onChange={() => props.onToggle(id)} aria-label="Select row" />
                 </td>
-                {props.columns.map((column) => {
-                  const text = previewValue(item[column]);
-                  return (
-                    <td key={column} className={roles.has(column) ? "key" : undefined} title={text}>
-                      {text}
-                    </td>
-                  );
-                })}
+                {props.columns.map((column) => (
+                  <CopyableCell
+                    key={column}
+                    column={column}
+                    value={item[column]}
+                    className={roles.has(column) ? "key" : undefined}
+                    onCopy={props.onCopyField}
+                  />
+                ))}
                 <td>
                   <div className="item-actions">
                     <button className="icon-btn" title="Edit" aria-label="Edit item" onClick={() => props.onOpen(item)}>✎</button>
@@ -63,5 +65,36 @@ export function DataGrid(props: {
         </tbody>
       </table>
     </div>
+  );
+}
+
+export function CopyableCell(props: {
+  column: string;
+  value: unknown;
+  className?: string;
+  onCopy: (column: string, text: string) => void;
+}) {
+  const shown = previewValue(props.value);
+  const copy = clipboardValue(props.value);
+  const className = ["field-cell", copy !== undefined ? "has-copy" : "", props.className].filter(Boolean).join(" ");
+  return (
+    <td className={className} title={shown}>
+      {shown}
+      {copy !== undefined ? (
+        <button
+          type="button"
+          className="icon-btn cell-copy"
+          title="Copy value"
+          aria-label={`Copy ${props.column}`}
+          onClick={(event) => {
+            event.stopPropagation();
+            props.onCopy(props.column, copy);
+          }}
+          onDoubleClick={(event) => event.stopPropagation()}
+        >
+          ⧉
+        </button>
+      ) : null}
+    </td>
   );
 }
