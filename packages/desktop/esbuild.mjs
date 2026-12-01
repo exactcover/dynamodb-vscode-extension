@@ -27,6 +27,9 @@ await esbuild.build({
   outfile: path.join(dir, "dist/preload.js"),
 });
 
+const iconSrc = path.join(dir, "build/icon.png");
+if (existsSync(iconSrc)) cpSync(iconSrc, path.join(dir, "dist/icon.png"));
+
 const uiDist = path.join(dir, "../ui/dist");
 if (existsSync(path.join(uiDist, "index.html"))) {
   const target = path.join(dir, "dist/ui");

@@ -8,6 +8,7 @@ files:
 asar: true
 linux:
   executableName: dynamodb-client
+  icon: build/icon.png
   target:
     - AppImage
     - deb
@@ -17,6 +18,7 @@ deb:
   packageName: dynamodb-client
   artifactName: dynamodb-client_${version}_${arch}.${ext}
 mac:
+  icon: build/icon.png
   target:
     - zip
     - dmg

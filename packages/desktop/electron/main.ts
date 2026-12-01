@@ -14,7 +14,16 @@ if (!hasLock) app.quit();
 
 let windowRef: BrowserWindow | undefined;
 
+function appIconPath(): string | undefined {
+  const source = path.join(here, "../build/icon.png");
+  if (fs.existsSync(source)) return source;
+  const packaged = path.join(here, "icon.png");
+  if (fs.existsSync(packaged)) return packaged;
+  return undefined;
+}
+
 function createWindow(): void {
+  const icon = appIconPath();
   const win = new BrowserWindow({
     width: 1280,
     height: 840,
@@ -22,6 +31,7 @@ function createWindow(): void {
     minHeight: 560,
     title: "DynamoDB Client",
     backgroundColor: "#1c1915",
+    ...(icon ? { icon } : {}),
     webPreferences: {
       preload: path.join(here, "preload.js"),
       contextIsolation: true,
