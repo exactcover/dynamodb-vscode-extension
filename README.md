@@ -2,9 +2,7 @@
 
 A DynamoDB client for VS Code, plus the same client as a desktop app for Linux and macOS. It is meant to replace the slow parts of NoSQL Workbench: connect, list tables, page through items, query keys, search text, and create, edit, or delete items.
 
-![DynamoDB Client browsing the Users table](docs/images/app.png)
-
-The desktop app is shown above. The VS Code extension uses the same screen. The [user guide](docs/user-guide.md) walks through both.
+The desktop app and the VS Code extension use the same screen. The [user guide](docs/user-guide.md) walks through both.
 
 ![Walkthrough: connect, browse, query, search, and open an item](docs/demo.gif)
 
